@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Webpay — Local emulator</title>
+</head>
+<body>
+<p>Please wait while we redirect you to the commerce...</p>
+<form id="transbank-emulator-return" method="POST" action="{{.URL}}">
+{{range .Params}}<input type="hidden" name="{{.Name}}" value="{{.Value}}">
+{{end}}</form>
+<script>document.getElementById("transbank-emulator-return").submit();</script>
+</body>
+</html>

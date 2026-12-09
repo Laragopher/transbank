@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webpay — Local emulator</title>
+<style>
+body{font-family:sans-serif;background:#f4f4f4;margin:0;padding:2rem}
+main{max-width:30rem;margin:auto;background:#fff;padding:1.5rem;border-radius:.5rem}
+label{display:block;margin:.75rem 0 .25rem}
+select,button{width:100%;padding:.5rem}
+small{display:block;margin-top:1rem;color:#666}
+</style>
+</head>
+<body>
+<main>
+<h1>Webpay <small>EMULATOR</small></h1>
+<p>You are paying at:</p>
+<p><strong>Amount to pay:</strong> ${{.Amount}}</p>
+<p><strong>Buy order</strong> {{.BuyOrder}}</p>
+<form method="POST" action="{{route "transbank.emulator.submit"}}">
+{{csrfField}}
+<input type="hidden" name="token_ws" value="{{.Token}}">
+<label for="result">Select the result of the transaction:</label>
+<select id="result" name="result">
+<option value="approve">Approved</option>
+<option value="reject">Rejected</option>
+<option value="abort">Aborted by the user</option>
+<option value="fail">Failed (form error)</option>
+</select>
+<h2>Return parameters (optional)</h2>
+<label for="method">Return method</label>
+<select id="method" name="method">
+<option value="auto">As Transbank (GET)</option>
+<option value="get">GET</option>
+<option value="post">POST</option>
+</select>
+<label for="token_key">Token parameter name</label>
+<select id="token_key" name="token_key">
+<option value="auto">As Transbank</option>
+<option value="token_ws">token_ws</option>
+<option value="TOKEN_WS">TOKEN_WS</option>
+<option value="token">token</option>
+</select>
+<label for="tbk">TBK_* variables</label>
+<select id="tbk" name="tbk">
+<option value="auto">Depends on the result</option>
+<option value="all">Include all</option>
+<option value="none">Do not include</option>
+</select>
+<br><br>
+<button type="submit">Pay</button>
+</form>
+<small>This is a local emulator, not the real Transbank. No money was charged.</small>
+</main>
+</body>
+</html>
